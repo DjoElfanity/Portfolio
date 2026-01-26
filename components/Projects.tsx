@@ -88,7 +88,7 @@ export default function Projects() {
               Interested in seeing more of my work?
             </p>
             <a
-              href="https://github.com/jadelfanity"
+              href="https://github.com/DjoElfanity"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 font-medium transition-all hover:border-primary hover:text-primary"

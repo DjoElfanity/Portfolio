@@ -76,13 +76,13 @@ export default function Contact() {
                 initial={{ opacity: 0, x: -30 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: 0.2, duration: 0.5 }}
-                className="space-y-6"
+                className="h-full"
               >
-                <div className="rounded-xl border border-border bg-background p-6">
+                <div className="flex h-full flex-col rounded-xl border border-border bg-background p-6">
                   <h3 className="mb-6 text-xl font-semibold">
                     Contact Information
                   </h3>
-                  <div className="space-y-4">
+                  <div className="flex-1 space-y-4">
                     <a
                       href={`mailto:${personalInfo.email}`}
                       className="flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-muted"
@@ -160,13 +160,14 @@ export default function Contact() {
                 initial={{ opacity: 0, x: 30 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: 0.4, duration: 0.5 }}
+                className="h-full"
               >
                 <form
                   onSubmit={handleSubmit}
-                  className="rounded-xl border border-border bg-background p-6"
+                  className="flex h-full flex-col rounded-xl border border-border bg-background p-6"
                 >
                   <h3 className="mb-6 text-xl font-semibold">Send a Message</h3>
-                  <div className="space-y-4">
+                  <div className="flex-1 space-y-4">
                     <div>
                       <label
                         htmlFor="name"
