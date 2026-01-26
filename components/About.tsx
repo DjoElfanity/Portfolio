@@ -43,7 +43,7 @@ export default function About() {
                   I&apos;m a passionate Full-Stack Software Engineer based in{" "}
                   <span className="text-foreground">{personalInfo.location}</span>.
                   With over 2 years of experience, I specialize in building
-                  modern web applications using React, Node.js, and the latest
+                  modern web applications using ReactJs, NextJs, Node.js, and the latest
                   technologies.
                 </p>
                 <p className="mt-4 leading-relaxed text-muted-foreground">

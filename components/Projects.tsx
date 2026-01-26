@@ -44,15 +44,13 @@ export default function Projects() {
                       <Folder className="h-6 w-6 text-primary" />
                     </div>
                     <div className="flex gap-3">
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground transition-colors hover:text-primary"
-                        aria-label="View project"
+                      <span
+                        className="cursor-not-allowed text-muted-foreground/40"
+                        aria-label="Project link coming soon"
+                        title="Coming soon"
                       >
                         <ExternalLink className="h-5 w-5" />
-                      </a>
+                      </span>
                     </div>
                   </div>
 

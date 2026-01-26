@@ -13,6 +13,7 @@
     "test:chromium": "playwright test --project=chromium"
   },
   "dependencies": {
+    "@react-email/components": "^1.0.6",
     "@types/node": "^25.0.10",
     "@types/react": "^19.2.9",
     "@types/react-dom": "^19.2.3",
@@ -22,6 +23,8 @@
     "next": "^16.1.4",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
+    "react-hot-toast": "^2.6.0",
+    "resend": "^6.8.0",
     "tailwind-merge": "^3.4.0",
     "typescript": "^5.9.3"
   },

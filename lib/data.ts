@@ -21,7 +21,7 @@ export const personalInfo = {
   phone: "+212 644 071 8887",
   location: "Casablanca, Morocco",
   linkedin: "https://www.linkedin.com/in/jad-elfanity-b1213925a/",
-  github: "https://github.com/jadelfanity",
+  github: "https://github.com/DjoElfanity",
   summary:
     "Full-Stack Software Engineer with 2+ years of experience in modern web development, combining React/Node.js expertise with backend architecture and agile leadership. Proven track record in developing e-commerce platforms, examination systems, and real-time applications. Currently expanding expertise in Next.js and TypeScript for modern full-stack development.",
 };
@@ -31,10 +31,10 @@ export const experiences = [
     title: "Software Engineer",
     company: "Akkodis / Lectra",
     location: "Casablanca, Morocco",
-    period: "Feb 2024 - Jun 2024",
+    period: "Feb 2024 - Today",
     description:
       "Developed and maintained PLM platforms for Lectra. Evolved into Scrum Master role, facilitating agile ceremonies. Promoted to Product Owner for two projects (Auchan and Nelly).",
-    technologies: ["MongoDB", "JavaScript", "Lodash", "Agile/Scrum"],
+    technologies: ["MongoDB", "JavaScript", "Lodash", "Agile/Scrum" , "Jsreport" , "Product Owner"],
   },
   {
     title: "Freelance E-commerce Developer",
@@ -42,8 +42,8 @@ export const experiences = [
     location: "Casablanca, Morocco",
     period: "Nov 2025 - Jan 2026",
     description:
-      "Developed a complete e-commerce website for Mobile Store using Shopify platform and Liquid templating language. Managed end-to-end project delivery through 3 agile sprints. Implemented CI/CD pipeline using GitHub for automated deployment.",
-    technologies: ["Shopify", "Liquid", "GitHub", "CI/CD"],
+      "Developed a complete e-commerce website for Mobile Store using Shopify platform and Liquid templating language. Managed end-to-end project delivery through 3 agile sprints. Maintained the codebase using GitHub for version control, history tracking, and safe rollbacks.",
+    technologies: ["ShopiShopify Theme Development", "Liquid", "GitHub" , "Javascript" , "SEO e-commerce" , ],
   },
   {
     title: "Freelance Software Developer",
@@ -52,7 +52,7 @@ export const experiences = [
     period: "Mar 2023 - Jun 2023",
     description:
       "Developed an online examination platform for TCF Canada certification. Implemented full-stack features for exam management and user assessment functionalities.",
-    technologies: ["ReactJS", "MongoDB", "JavaJEE"],
+    technologies: ["ReactJS", "MongoDB", "JavaJEE", "Microservices"],
   },
   {
     title: "Software Development Intern",
@@ -79,7 +79,7 @@ export const skills = [
   {
     category: "Tools & DevOps",
     icon: GitBranch,
-    items: ["Git/GitHub", "CI/CD", "Shopify/Liquid", "VS Code"],
+    items: ["Git/GitHub", "Shopify/Liquid", "VS Code"],
   },
   {
     category: "Soft Skills",
@@ -109,7 +109,7 @@ export const projects = [
     title: "Video Conference App",
     description:
       "Real-time video conferencing solution with WebRTC, screen sharing, and chat functionality for enterprise use.",
-    technologies: ["React", "WebRTC", "MongoDB", "Socket.io"],
+    technologies: ["React", "WebRTC", "MongoDB", "Socket.io" ],
     image: "/projects/video.jpg",
     link: "#",
   },
@@ -117,7 +117,7 @@ export const projects = [
     title: "PLM Platform (Lectra)",
     description:
       "Product Lifecycle Management platform for fashion industry. Managed sprints and delivered features for major clients like Auchan.",
-    technologies: ["JavaScript", "MongoDB", "Lodash", "Agile"],
+    technologies: ["JavaScript", "MongoDB", "Lodash", "Agile"  ,"Jsreport"],
     image: "/projects/plm.jpg",
     link: "#",
   },
@@ -143,8 +143,8 @@ export const education = [
 
 export const languages = [
   { name: "French", level: 5 },
-  { name: "English", level: 5 },
-  { name: "Arabic", level: 5 },
+  { name: "English", level: 4 },
+  { name: "Arabic", level: 4 },
 ];
 
 export const navItems = [

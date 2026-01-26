@@ -12,6 +12,7 @@ import {
   ArrowUp,
 } from "lucide-react";
 import { personalInfo } from "@/lib/data";
+import toast from "react-hot-toast";
 
 export default function Contact() {
   const ref = useRef(null);
@@ -21,13 +22,30 @@ export default function Contact() {
     email: "",
     message: "",
   });
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Create mailto link
-    const subject = `Contact from ${formState.name}`;
-    const body = `Name: ${formState.name}%0D%0AEmail: ${formState.email}%0D%0A%0D%0AMessage:%0D%0A${formState.message}`;
-    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+    setIsLoading(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formState),
+      });
+
+      if (response.ok) {
+        toast.success("The email has been sent successfully! I will get back to you soon.");
+        setFormState({ name: "", email: "", message: "" });
+      } else {
+        toast.error("The email could not be sent. Please try again later.");
+      }
+    } catch {
+      toast.error("The email could not be sent. Please try again later.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const scrollToTop = () => {
@@ -208,11 +226,15 @@ export default function Contact() {
                     </div>
                     <button
                       type="submit"
-                      className="group flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25"
+                      disabled={isLoading}
+                      className="group flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      Send Message
-                      <Send className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      {isLoading ? "Sending..." : "Send Message"}
+                      {!isLoading && (
+                        <Send className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      )}
                     </button>
+
                   </div>
                 </form>
               </motion.div>
