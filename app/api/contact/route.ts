@@ -18,7 +18,7 @@ export async function POST(request: Request) {
 
     const emailHtml = await render(ContactEmail({ name, email, message }));
 
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
       to: ["jadfanitypro@gmail.com"],
       replyTo: email,
@@ -27,11 +27,17 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      // Keep provider details in the server logs, they can expose private data
+      console.error("Contact form: Resend rejected the email", error);
+      return NextResponse.json(
+        { error: "Failed to send message" },
+        { status: 500 }
+      );
     }
 
-    return NextResponse.json({ success: true, data });
+    return NextResponse.json({ success: true });
   } catch (error) {
+    console.error("Contact form: unexpected error", error);
     return NextResponse.json(
       { error: "Failed to send message" },
       { status: 500 }
