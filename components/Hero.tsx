@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useState } from "react";
+import { Fragment, memo } from "react";
 import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import toast from "react-hot-toast";
@@ -45,16 +45,10 @@ const SocialLinks = memo(function SocialLinks() {
 });
 
 export default function Hero() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden pb-16 pt-28 lg:py-28"
     >
       {/* Background gradient - CSS only */}
       <div className="absolute inset-0 -z-10">
@@ -63,25 +57,21 @@ export default function Hero() {
       </div>
 
       <div className="container-custom">
-        <div className="flex flex-col items-center gap-12 lg:flex-row lg:gap-16">
+        <div className="flex flex-col items-center gap-10 lg:flex-row lg:gap-16">
           {/* Profile Photo */}
-          <div
-            className={`relative flex-shrink-0 transition-all duration-500 ${
-              mounted ? "opacity-100 scale-100" : "opacity-100 scale-100"
-            }`}
-          >
+          <div className="relative flex-shrink-0">
             <div className="relative">
               {/* Decorative ring */}
               <div className="absolute -inset-2 rounded-full bg-gradient-to-br from-primary via-primary/50 to-blue-500/50 opacity-75 blur-sm" />
               <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-primary to-blue-500" />
 
               {/* Photo container with optimized Image - LCP element */}
-              <div className="relative h-48 w-48 overflow-hidden rounded-full border-4 border-background sm:h-64 sm:w-64 lg:h-72 lg:w-72">
+              <div className="relative h-40 w-40 overflow-hidden rounded-full border-4 border-background sm:h-56 sm:w-56 lg:h-72 lg:w-72">
                 <Image
                   src="/img/profile.png"
                   alt={personalInfo.name}
                   fill
-                  sizes="(max-width: 640px) 192px, (max-width: 1024px) 256px, 288px"
+                  sizes="(max-width: 640px) 160px, (max-width: 1024px) 224px, 288px"
                   className="object-cover"
                   priority
                   fetchPriority="high"
@@ -111,9 +101,18 @@ export default function Hero() {
               <span className="text-gradient">{personalInfo.name}</span>
             </h1>
 
-            <h2 className="mb-6 text-xl font-semibold text-muted-foreground sm:text-2xl md:text-3xl">
-              {personalInfo.title}
+            <h2 className="text-xl font-semibold sm:text-2xl md:text-3xl">
+              {/* Keep "Full-Stack" on a single line */}
+              {personalInfo.title.split(" ").map((word, index) => (
+                <Fragment key={word}>
+                  {index > 0 && " "}
+                  <span className="whitespace-nowrap">{word}</span>
+                </Fragment>
+              ))}
             </h2>
+            <p className="mb-6 mt-2 text-lg font-medium text-muted-foreground sm:text-xl">
+              {personalInfo.roles.join(" & ")}
+            </p>
 
             <p className="mb-8 max-w-xl text-base text-muted-foreground sm:text-lg">
               {personalInfo.summary}
@@ -128,10 +127,10 @@ export default function Hero() {
                 <Mail className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href="#projects"
+                href="#experience"
                 className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 font-medium transition-all hover:border-primary hover:text-primary"
               >
-                View Projects
+                View Experience
               </a>
             </div>
 
@@ -140,7 +139,7 @@ export default function Hero() {
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
+        <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 lg:[@media(min-height:760px)]:block">
           <a
             href="#about"
             className="flex flex-col items-center gap-2 text-muted-foreground animate-bounce"

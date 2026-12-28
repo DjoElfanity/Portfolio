@@ -11,6 +11,7 @@ import {
   Send,
   ArrowUp,
 } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
 import { personalInfo } from "@/lib/data";
 import toast from "react-hot-toast";
 
@@ -58,25 +59,23 @@ export default function Contact() {
         <div className="container-custom">
           <motion.div
             ref={ref}
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="mb-4 text-center text-3xl font-bold md:text-4xl">
-              Get In <span className="text-gradient">Touch</span>
-            </h2>
-            <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground">
-              I&apos;m currently open to new opportunities. Whether you have a
-              question or just want to say hi, feel free to reach out!
-            </p>
+            <SectionHeading
+              title="Get In"
+              accent="Touch"
+              description="I’m currently open to new opportunities. Whether you have a question or just want to say hi, feel free to reach out!"
+            />
 
             <div className="grid gap-8 lg:grid-cols-2">
               {/* Contact Info */}
               <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.2, duration: 0.5 }}
-                className="h-full"
+                className="h-full min-w-0"
               >
                 <div className="flex h-full flex-col rounded-xl border border-border bg-background p-6">
                   <h3 className="mb-6 text-xl font-semibold">
@@ -90,24 +89,30 @@ export default function Contact() {
                       <div className="rounded-lg bg-primary/10 p-2.5">
                         <Mail className="h-5 w-5 text-primary" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-sm text-muted-foreground">Email</p>
-                        <p className="font-medium">{personalInfo.email}</p>
+                        <p className="font-medium [overflow-wrap:anywhere]">
+                          {personalInfo.email}
+                        </p>
                       </div>
                     </a>
 
-                    <a
-                      href={`tel:${personalInfo.phone}`}
-                      className="flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-muted"
-                    >
-                      <div className="rounded-lg bg-primary/10 p-2.5">
-                        <Phone className="h-5 w-5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground">Phone</p>
-                        <p className="font-medium">{personalInfo.phone}</p>
-                      </div>
-                    </a>
+                    {personalInfo.phone && (
+                      <a
+                        href={`tel:${personalInfo.phone.replace(/\s/g, "")}`}
+                        className="flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-muted"
+                      >
+                        <div className="rounded-lg bg-primary/10 p-2.5">
+                          <Phone className="h-5 w-5 text-primary" />
+                        </div>
+                        <div>
+                          <p className="text-sm text-muted-foreground">
+                            Phone
+                          </p>
+                          <p className="font-medium">{personalInfo.phone}</p>
+                        </div>
+                      </a>
+                    )}
 
                     <div className="flex items-center gap-4 rounded-lg p-3">
                       <div className="rounded-lg bg-primary/10 p-2.5">
@@ -157,10 +162,10 @@ export default function Contact() {
 
               {/* Contact Form */}
               <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.4, duration: 0.5 }}
-                className="h-full"
+                className="h-full min-w-0"
               >
                 <form
                   onSubmit={handleSubmit}
@@ -182,8 +187,9 @@ export default function Contact() {
                         onChange={(e) =>
                           setFormState({ ...formState, name: e.target.value })
                         }
-                        className="w-full rounded-lg border border-border bg-muted/50 px-4 py-3 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="w-full rounded-lg border border-border bg-muted/50 px-4 py-3 text-base transition-colors sm:text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                         placeholder="Your name"
+                        autoComplete="name"
                         required
                       />
                     </div>
@@ -201,8 +207,9 @@ export default function Contact() {
                         onChange={(e) =>
                           setFormState({ ...formState, email: e.target.value })
                         }
-                        className="w-full rounded-lg border border-border bg-muted/50 px-4 py-3 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="w-full rounded-lg border border-border bg-muted/50 px-4 py-3 text-base transition-colors sm:text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                         placeholder="your@email.com"
+                        autoComplete="email"
                         required
                       />
                     </div>
@@ -220,7 +227,7 @@ export default function Contact() {
                           setFormState({ ...formState, message: e.target.value })
                         }
                         rows={5}
-                        className="w-full resize-none rounded-lg border border-border bg-muted/50 px-4 py-3 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="w-full resize-none rounded-lg border border-border bg-muted/50 px-4 py-3 text-base transition-colors sm:text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                         placeholder="Your message..."
                         required
                       />

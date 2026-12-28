@@ -23,7 +23,7 @@ const NavLink = memo(function NavLink({
         onClick(item.href);
       }}
       className={cn(
-        "relative px-4 py-2 text-sm font-medium transition-colors",
+        "relative px-3 py-2 text-sm font-medium transition-colors",
         isActive
           ? "text-primary"
           : "text-muted-foreground hover:text-foreground"
@@ -51,8 +51,8 @@ const MobileNavLink = memo(function MobileNavLink({
 }) {
   return (
     <li
-      className="opacity-0 animate-[fadeInLeft_0.3s_ease-out_forwards]"
-      style={{ animationDelay: `${index * 0.1}s` }}
+      className="animate-fade-in-left"
+      style={{ animationDelay: `${index * 0.05}s` }}
     >
       <a
         href={item.href}
@@ -118,7 +118,7 @@ export default function Header() {
     <>
       <header
         className={cn(
-          "fixed left-0 right-0 top-0 z-50 transition-all duration-300 animate-[slideDown_0.5s_ease-out_forwards]",
+          "fixed left-0 right-0 top-0 z-50 transition-all duration-300 animate-slide-down",
           isScrolled ? "glass border-b border-border py-3" : "py-5"
         )}
       >
@@ -152,7 +152,8 @@ export default function Header() {
           <button
             onClick={toggleMobileMenu}
             className="p-2 md:hidden"
-            aria-label="Toggle menu"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? (
               <X className="h-6 w-6" />
@@ -164,7 +165,7 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="glass border-b border-border md:hidden animate-[slideDown_0.3s_ease-out_forwards]">
+          <div className="glass border-b border-border md:hidden animate-slide-down">
             <ul className="container-custom flex flex-col gap-2 py-4">
               {navItems.map((item, index) => (
                 <MobileNavLink
@@ -179,30 +180,6 @@ export default function Header() {
           </div>
         )}
       </header>
-
-      {/* CSS Animations */}
-      <style jsx>{`
-        @keyframes slideDown {
-          from {
-            opacity: 0;
-            transform: translateY(-100%);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        @keyframes fadeInLeft {
-          from {
-            opacity: 0;
-            transform: translateX(-20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-      `}</style>
     </>
   );
 }

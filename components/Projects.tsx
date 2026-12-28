@@ -3,7 +3,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { ExternalLink, Folder, Github } from "lucide-react";
-import { projects } from "@/lib/data";
+import SectionHeading from "@/components/SectionHeading";
+import { personalInfo, projects } from "@/lib/data";
 
 export default function Projects() {
   const ref = useRef(null);
@@ -11,93 +12,81 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section-padding">
-      <div className="container-custom">
+      <div ref={ref} className="container-custom">
         <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="mb-4 text-center text-3xl font-bold md:text-4xl">
-            Featured <span className="text-gradient">Projects</span>
-          </h2>
-          <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground">
-            A selection of projects I&apos;ve worked on, showcasing my skills and
-            experience.
-          </p>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.2 + index * 0.15, duration: 0.5 }}
-                className="group relative overflow-hidden rounded-xl border border-border bg-background transition-all hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5"
-              >
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-
-                <div className="relative p-6">
-                  <div className="mb-4 flex items-start justify-between">
-                    <div className="rounded-lg bg-primary/10 p-3">
-                      <Folder className="h-6 w-6 text-primary" />
-                    </div>
-                    <div className="flex gap-3">
-                      <span
-                        className="cursor-not-allowed text-muted-foreground/40"
-                        aria-label="Project link coming soon"
-                        title="Coming soon"
-                      >
-                        <ExternalLink className="h-5 w-5" />
-                      </span>
-                    </div>
-                  </div>
-
-                  <h3 className="mb-2 text-xl font-bold transition-colors group-hover:text-primary">
-                    {project.title}
-                  </h3>
-
-                  <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md bg-muted px-2.5 py-1 font-mono text-xs text-muted-foreground"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Call to action */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.8, duration: 0.5 }}
-            className="mt-12 text-center"
-          >
-            <p className="mb-4 text-muted-foreground">
-              Interested in seeing more of my work?
-            </p>
-            <a
-              href="https://github.com/DjoElfanity"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 font-medium transition-all hover:border-primary hover:text-primary"
-            >
-              <Github className="h-5 w-5" />
-              View GitHub Profile
-            </a>
-          </motion.div>
+          <SectionHeading
+            title="Featured"
+            accent="Projects"
+            description="Web applications designed and built for clients and companies."
+          />
         </motion.div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          {projects.map((project, index) => (
+            <motion.article
+              key={project.client}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.1 + index * 0.1, duration: 0.5 }}
+              className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-background p-6 transition-all hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5"
+            >
+              {/* Gradient overlay */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <div className="rounded-lg bg-primary/10 p-3">
+                  <Folder className="h-6 w-6 text-primary" />
+                </div>
+                {project.link && (
+                  <a
+                    href={project.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative inline-flex items-center gap-2 py-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    {project.link.label}
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                )}
+              </div>
+
+              <h3 className="text-xl font-bold transition-colors group-hover:text-primary">
+                {project.title}
+              </h3>
+              <p className="mb-3 font-medium text-primary">{project.client}</p>
+              <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
+                {project.description}
+              </p>
+
+              <ul className="mt-auto flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-md bg-muted px-2.5 py-1 font-mono text-xs text-muted-foreground"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </motion.article>
+          ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <a
+            href={personalInfo.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 font-medium transition-all hover:border-primary hover:text-primary"
+          >
+            <Github className="h-5 w-5" />
+            View GitHub Profile
+          </a>
+        </div>
       </div>
     </section>
   );

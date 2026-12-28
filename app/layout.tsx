@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import ToasterProvider from "@/components/ToasterProvider";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,24 +17,31 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jad Elfanity | Full-Stack Software Engineer",
+  metadataBase: new URL("https://djo-portfolio.vercel.app"),
+  title: "Jad Elfanity | Full-Stack Software Engineer, Product Owner & Scrum Master",
   description:
-    "Full-Stack Software Engineer with 2+ years of experience in React, Node.js, and modern web development. Based in Casablanca, Morocco.",
+    "Full-Stack Software Engineer, Product Owner and Scrum Master based in Casablanca. PLM projects at Lectra and web applications with React, Next.js and Node.js.",
   keywords: [
-    "Full-Stack Developer",
-    "Software Engineer",
+    "Full-Stack Software Engineer",
+    "Product Owner",
+    "Scrum Master",
+    "PLM",
+    "Lectra Kubix Link",
     "React",
     "Node.js",
     "Next.js",
     "TypeScript",
+    "Casablanca",
     "Morocco",
   ],
   authors: [{ name: "Jad Elfanity" }],
   openGraph: {
-    title: "Jad Elfanity | Full-Stack Software Engineer",
+    title: "Jad Elfanity | Full-Stack Software Engineer, Product Owner & Scrum Master",
     description:
-      "Full-Stack Software Engineer with 2+ years of experience in React, Node.js, and modern web development.",
+      "Full-Stack Software Engineer, Product Owner and Scrum Master based in Casablanca. PLM projects at Lectra and web applications with React, Next.js and Node.js.",
     type: "website",
+    locale: "en_US",
+    url: "/",
   },
 };
 
@@ -47,7 +55,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} font-sans`}
       >
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <ToasterProvider />
       </body>
     </html>

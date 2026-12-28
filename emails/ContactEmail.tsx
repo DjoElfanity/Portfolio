@@ -83,7 +83,7 @@ export default function ContactEmail({ name, email, message }: ContactEmailProps
                 GitHub
               </Link>
               {" · "}
-              <Link href="https://www.linkedin.com/in/jad-elfanity-b1213925a/" style={footerLink}>
+              <Link href="https://www.linkedin.com/in/jadelfanity" style={footerLink}>
                 LinkedIn
               </Link>
             </Text>

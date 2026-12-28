@@ -74,6 +74,47 @@ test.describe('Responsive Design', () => {
   });
 });
 
+test.describe('Contact links', () => {
+  test('should point to the right profile, email and phone', async ({ page }) => {
+    await page.goto('/');
+    const linkedin = page.getByRole('link', { name: 'LinkedIn' });
+    await expect(linkedin).toHaveCount(2);
+    for (const link of await linkedin.all()) {
+      await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/jadelfanity');
+    }
+    await expect(page.locator('a[href="tel:+212644071887"]')).toBeAttached();
+    await expect(page.locator('a[href="mailto:jadfanitypro@gmail.com"]').first()).toBeAttached();
+  });
+});
+
+test.describe('No horizontal overflow', () => {
+  for (const width of [320, 375, 430, 640, 768, 1024, 1440]) {
+    test(`should fit a ${width}px wide screen`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+      await expect(page.locator('#contact')).toBeAttached();
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow).toBe(0);
+    });
+  }
+});
+
+test.describe('Mobile menu', () => {
+  test('should open and lead to a section', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    const link = page.locator('header').getByRole('link', { name: 'Skills' });
+    await expect(link).toBeVisible();
+    await expect(link.locator('..')).toHaveCSS('opacity', '1');
+    await link.click();
+    await expect(page.locator('#skills')).toBeInViewport({ timeout: 5000 });
+  });
+});
+
 test.describe('Accessibility', () => {
   test('should have proper lang attribute', async ({ page }) => {
     await page.goto('/');
